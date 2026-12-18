@@ -39,6 +39,7 @@ SUBSIDIES = "estimate: mypriors, preliminary"
 PRO_100 = "estimate: half of Pro 200"
 ULTRA = "estimate: quarter of Ultra 20x"
 GOOGLE_PRO = "measured by wokey, 23 accounts, 1 to 5 Dec"
+HELIUM = "estimate: same as Neon and Hydrogen"
 GLM_PRO = "estimate: 6x Lite"
 KIMI_MAX = "estimate: measured by wokey on 1 account"
 PUBLISHED = "published limit per model"
@@ -111,8 +112,10 @@ MYPRIORS_ALLOWANCES = {
     ("glm-5.3-flash", "GLM Coding Lite"): (44.2, MYPRIORS_GLM, False),
     ("glm-5.3", "GLM Coding Pro"): (764.3, MYPRIORS_GLM, False),
     ("glm-5.3-flash", "GLM Coding Pro"): (264.9, MYPRIORS_GLM, False),
+    ("gemini-4-helium", "Google AI Pro"): (521.7, MYPRIORS, True),
     ("gemini-4-hydrogen", "Google AI Pro"): (521.7, MYPRIORS, False),
     ("gemini-4-neon", "Google AI Pro"): (521.7, MYPRIORS, False),
+    ("gemini-4-helium", "Google AI Ultra 5x"): (2609.8, MYPRIORS, True),
     ("gemini-4-hydrogen", "Google AI Ultra 5x"): (2609.8, MYPRIORS, False),
     ("gemini-4-neon", "Google AI Ultra 5x"): (2609.8, MYPRIORS, False),
     ("kimi-k3.1", "Kimi Code Max"): (653.4, MYPRIORS, False),
@@ -132,6 +135,7 @@ MYPRIORS_ALLOWANCES = {
     ("claude-fable-5.2", "Claude Ultra"): (2460.0, MYPRIORS, True),
     ("gemini-4-neon", "Google AI Ultra 20x"): (10439.5, MYPRIORS, False),
     ("gemini-4-hydrogen", "Google AI Ultra 20x"): (10439.5, MYPRIORS, False),
+    ("gemini-4-helium", "Google AI Ultra 20x"): (10439.5, MYPRIORS, True),
     ("glm-5.3", "GLM Coding Max"): (1783.8, MYPRIORS_GLM, False),
     ("glm-5.3-flash", "GLM Coding Max"): (618.0, MYPRIORS_GLM, False),
     ("kimi-k3.1", "Kimi Ultra"): (1293.5, MYPRIORS, False),
@@ -253,6 +257,7 @@ MODELS = [
     ("gpt-6.1-terra", "Command Code Max 10x", 100.0, 100.0, PUBLISHED),
     ("gpt-6-sol", "Command Code Max 10x", 100.0, 100.0, PUBLISHED),
     ("gemini-4-hydrogen", "Google AI Ultra 5x", 99.99, 2382.0, ULTRA),
+    ("gemini-4-helium", "Google AI Ultra 5x", 99.99, 2382.0, HELIUM),
     ("glm-5.4", "GLM Coding Pro", 74.7, 1368.0, GLM_PRO),
     ("glm-5.3", "GLM Coding Pro", 74.7, 894.0, GLM_PRO),
     ("glm-5.3-flash", "GLM Coding Pro", 74.7, 306.0, GLM_PRO),
@@ -270,6 +275,13 @@ MODELS = [
         19.99,
         526.0,
         GOOGLE_PRO,
+    ),
+    (
+        "gemini-4-helium",
+        "Google AI Pro",
+        19.99,
+        526.0,
+        HELIUM,
     ),
     ("glm-5.3", "OpenCode Go", 10.0, 200.0, PUBLISHED),
     (
@@ -331,6 +343,7 @@ MODELS = [
     ("gpt-6-luna", "ChatGPT Pro 200", 200.0, 3984.0, WOKEY_PRO_200),
     ("gemini-4-neon", "Google AI Ultra 20x", 199.99, 9527.0, GOOGLE_ULTRA_20),
     ("gemini-4-hydrogen", "Google AI Ultra 20x", 199.99, 9527.0, GOOGLE_ULTRA_20),
+    ("gemini-4-helium", "Google AI Ultra 20x", 199.99, 9527.0, HELIUM),
     ("glm-5.4", "GLM Coding Max", 149.7, 3192.0, GLM_MAX),
     ("glm-5.3", "GLM Coding Max", 149.7, 2086.0, GLM_MAX),
     ("glm-5.3-flash", "GLM Coding Max", 149.7, 714.0, GLM_MAX),
@@ -371,6 +384,7 @@ ARENA_LEADERBOARD = {
     ("claude-opus-5.5", "max"): (1393, 7.67),
     ("claude-sonnet-5.5", "high"): (1235, 0.95),
     ("claude-sonnet-5.5", "max"): (1298, 4.4),
+    ("gemini-4-helium", "xhigh"): (1287, 1.13),
     ("gemini-4-hydrogen", "xhigh"): (1270, 1.51),
     ("gemini-4-neon", "xhigh"): (1342, 2.56),
     ("glm-5.3", "max"): (1103, 1.2),
