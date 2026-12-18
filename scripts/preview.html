@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Subsidy Index preview</title>
+<style>
+  html, body, iframe { display: block; width: 800px; height: 420px; margin: 0; border: 0; overflow: hidden; }
+</style>
+</head>
+<body>
+<iframe src="../index.html" title="Subsidy Index"></iframe>
+<template>
+  <style>
+    html, body { overflow: hidden; }
+    .tpm-title :not(h1), .tpm-bar, .tpm-drawer, .tpm-status, .tpm-need, .tpm-tools, .tpm-rail, .tpm-plot-actions, #tradeoff .tpm-head, .tpm-info, .tpm-foot, .tpm-card:not(#tradeoff) { display: none !important; }
+    .tpm-title { position: fixed; top: 24px; left: 28px; }
+    .tpm-title h1 { font-size: 25px; white-space: nowrap; }
+    .tpm-answer { position: fixed; top: 116px; left: 28px; width: 262px; padding: 0; }
+    .tpm-answer-text { gap: 10px; }
+    .tpm-answer-line, .tpm-answer-tasks span, .tpm-answer-pick { font-size: 18px; }
+    .tpm-answer-tasks b { font-size: 104px; }
+    #tradeoff.is-expanded { display: block; position: fixed; inset: 24px 20px 14px 292px; width: auto; height: auto; max-width: none; padding: 0; background: none; }
+    #tradeoff .tpm-split { grid-template-columns: minmax(0, 1fr); height: 100%; }
+    #tradeoff .tpm-plot, #tradeoff .tpm-chart { height: 100%; }
+    .tpm-name text { font-size: 13px; }
+  </style>
+</template>
+<script>
+  const frame = document.querySelector('iframe');
+  frame.addEventListener('load', () => {
+    const page = frame.contentDocument;
+    page.head.append(page.importNode(document.querySelector('template').content, true));
+    page.querySelector('#tradeoff').classList.add('is-expanded');
+  });
+</script>
+</body>
+</html>

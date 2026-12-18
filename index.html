@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subsidy Index</title>
+<meta name="description" content="Amount of tasks each AI subscription buys">
+<meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1a19" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://subsidies.error.tuxcord.net/">
+<meta property="og:title" content="Subsidy Index">
+<meta property="og:description" content="Amount of tasks each AI subscription buys">
+<meta property="og:image" content="https://subsidies.error.tuxcord.net/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chart of model quality against tasks per week for $20 AI plans">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" href="data/tasks.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="vendor/d3.min.js"></script>
+<script defer src="js/dash.js"></script>
+<script defer src="js/haptics.js"></script>
+<script defer src="js/app.js"></script>
+<script defer src="js/motion.js"></script>
+<script defer src="js/tip.js"></script>
+<script defer src="js/select.js" data-draw="menus"></script>
+<script defer src="js/windows.js"></script>
+<script defer src="js/skyline.js"></script>
+<script defer src="js/answer.js"></script>
+<script defer src="js/scatter.js"></script>
+<script defer src="js/rail.js"></script>
+<script defer src="js/ranking.js"></script>
+<script defer src="js/share.js"></script>
+</head>
+<body>
+<main>
+<div class="tpm-shell">
+<div class="tpm">
+  <header class="tpm-title">
+    <h1>Subsidy Index</h1>
+    <span class="tpm-hint"><button type="button" class="tpm-info" aria-label="About these numbers" aria-expanded="false" aria-controls="hint-numbers">i</button></span>
+    <p class="tpm-sub" data-draw="last-updated"></p>
+  </header>
+  <div class="tpm-bar">
+    <div class="tpm-tabs" role="tablist" aria-label="Plan tier">
+      <span class="tpm-tab-pill" aria-hidden="true"></span>
+      <button type="button" role="tab" data-tier="10" aria-selected="false">$10<span class="tpm-wide"> plans</span></button>
+      <button type="button" role="tab" data-tier="20" aria-selected="true">$20<span class="tpm-wide"> plans</span></button>
+      <button type="button" role="tab" data-tier="100" aria-selected="false">$100<span class="tpm-wide"> plans</span></button>
+      <button type="button" role="tab" data-tier="200" aria-selected="false">$200<span class="tpm-wide"> plans</span></button>
+    </div>
+    <div class="tpm-period" id="period" role="group" aria-label="Count tasks per">
+      <span class="tpm-tab-pill" aria-hidden="true"></span>
+      <button type="button" data-period="week" aria-pressed="true">Week</button>
+      <button type="button" data-period="month" aria-pressed="false">Month</button>
+    </div>
+    <button type="button" class="tpm-icon" id="filters-toggle" aria-label="Filters" title="Filters" aria-expanded="true" aria-controls="filters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12"/><circle cx="5.5" cy="5" r="2"/><circle cx="10.5" cy="11" r="2"/></svg></button>
+  </div>
+  <div id="summary">
+    <div class="tpm-drawer is-open is-settled" id="filters"><div><div class="tpm-filters" role="group" aria-label="Filters">
+      <div class="tpm-filter"><span class="tpm-filter-label">Effort</span><div class="tpm-chips tpm-segments" id="effort-chips" data-draw="effort-chips" role="group" aria-label="Reasoning effort"></div></div>
+      <div class="tpm-filter-pair">
+      <div class="tpm-filter"><span class="tpm-filter-label">Models</span><details class="tpm-models" id="model-filter"><summary class="tpm-chip" data-draw="model-summary">—</summary><div class="tpm-model-panel"><div class="tpm-model-head"><input type="search" id="model-search" placeholder="Search" aria-label="Search models"><button type="button" class="tpm-chip" id="model-all">Select all</button><button type="button" class="tpm-chip" id="model-clear">Clear</button></div><div class="tpm-model-list" id="model-list" data-draw="model-list"></div></div></details></div>
+      <div class="tpm-filter"><span class="tpm-filter-label">Plans</span><details class="tpm-models" id="plan-filter"><summary class="tpm-chip" data-draw="plan-summary">—</summary><div class="tpm-model-panel"><div class="tpm-model-head"><button type="button" class="tpm-chip" id="plan-all">Select all</button><button type="button" class="tpm-chip" id="plan-none">Clear</button></div><div class="tpm-model-list" id="plan-list" data-draw="plan-list"></div></div></details></div>
+      </div>
+      <div class="tpm-filter"><span class="tpm-filter-label">Include</span><div class="tpm-chips" id="flag-chips" data-draw="flag-chips" role="group" aria-label="Include setups"></div></div>
+      <div class="tpm-filter"><span class="tpm-filter-label">Allowances</span><select class="tpm-select" id="source" aria-label="Allowance source"><option value="all">All (merged)</option><option value="wokey">Wokey</option><option value="mypriors">mypriors subsidies</option><option value="modeldial">ModelDial</option></select><span class="tpm-hint"><button type="button" class="tpm-info" aria-label="About allowance sources" aria-expanded="false" aria-controls="hint-source">i</button></span></div>
+    </div></div></div>
+    <div class="tpm-status"><p class="tpm-sub" id="filter-status" data-draw="filter-status"></p><button type="button" class="tpm-chip" id="filter-reset" hidden>Clear filters</button></div>
+    <section class="tpm-answer" data-draw="answer" aria-label="Best setup">
+      <div class="tpm-answer-text">
+        <p class="tpm-answer-line" data-part="fee">&nbsp;</p>
+        <p class="tpm-answer-tasks"><b data-part="tasks">—</b><sup data-part="mark"></sup> <span data-unit="week">tasks a week</span><span data-unit="month" hidden>tasks a month</span></p>
+        <button type="button" class="tpm-answer-pick" id="answer-pick"><span data-part="model">—</span> on <span data-part="plan">—</span></button>
+        <p class="tpm-sub" data-part="score">&nbsp;</p>
+        <div class="tpm-answer-none" hidden>
+          <p>Nothing fits</p>
+          <p class="tpm-sub" data-part="reason"></p>
+          <button type="button" class="tpm-chip" id="answer-fix">Lower the score</button>
+        </div>
+      </div>
+      <div class="tpm-need">
+        <div class="tpm-need-head">
+          <p>How good does it need to be? <b data-part="floor">–</b> or more</p>
+          <div class="tpm-period" id="measure" role="group" aria-label="Quality measure">
+            <span class="tpm-tab-pill" aria-hidden="true"></span>
+            <button type="button" data-measure="index" aria-pressed="true">Intelligence</button>
+            <button type="button" data-measure="agent_arena" aria-pressed="false">Arena</button>
+            <button type="button" data-measure="vals_index" aria-pressed="false">Vals</button>
+          </div>
+        </div>
+        <div class="tpm-skyline" id="skyline" data-draw="skyline"></div>
+        <input type="range" class="tpm-range" id="floor" min="0" max="60" step="1" value="0">
+        <div class="tpm-skyline-ticks" id="skyline-ticks" aria-hidden="true"></div>
+        <div class="tpm-peer"><p class="tpm-sub" data-part="peer">&nbsp;</p><button type="button" class="tpm-chip" id="floor-reset" hidden>Reset</button></div>
+      </div>
+    </section>
+    <div class="tpm-hint-store"><div class="tpm-hint-pop" role="note" id="hint-numbers" hidden><p class="tpm-sub">One task is one task from Artificial Analysis's Intelligence Index. Tasks are the plan's allowance in API dollars divided by what a task costs on that model.</p><p class="tpm-sub">The big number is the setup with the most tasks at or above the score you pick.</p><p class="tpm-sub">† estimated allowance. * estimated score or cost.</p></div>
+    <div class="tpm-hint-pop" role="note" id="hint-source" hidden><p class="tpm-sub">Whose measurements of the plan limits to use: <a href="https://wokey.ai">wokey</a>, <a href="https://mypriors.com/subsidies">mypriors</a> or <a href="https://modeldial.com/en/subscriptions">ModelDial</a>. All (merged) picks the best figure for each plan and fills gaps with estimates.</p><p class="tpm-sub">Limits that vendors publish themselves appear in every view.</p></div></div>
+  </div>
+
+  <section class="tpm-card" id="tradeoff">
+    <div class="tpm-head">
+      <div>
+        <div class="tpm-h2-row"><h2 id="chart-title">Quality against tasks per week</h2><span class="tpm-hint"><button type="button" class="tpm-info" aria-label="About this chart" aria-expanded="false" aria-controls="hint-chart">i</button><div class="tpm-hint-pop" role="note" id="hint-chart" hidden><p class="tpm-sub">Each dot is one model at one effort level on one plan. Up and to the right is better.</p><p class="tpm-sub">Drag the line to change the lowest score. Click a dot for details. Right-click or long-press it to highlight the model.</p><p class="tpm-sub">Drag a box or pinch to zoom, and double-click to zoom out.</p></div></span></div>
+      </div>
+      <div class="tpm-icons">
+        <button type="button" class="tpm-icon" id="chart-link" aria-label="Copy a link to this view" title="Copy a link to this view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 0 1 4 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 0 1-4-4L5 7.5"/></svg></button>
+        <button type="button" class="tpm-icon" id="chart-image" aria-label="Save the chart as an image" title="Save the chart as an image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M5 7.2L8 10.2l3-3M3 13h10"/></svg></button>
+        <button type="button" class="tpm-icon" id="chart-expand" aria-label="Expand the chart" aria-pressed="false" title="Expand the chart"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 3H13v3.5M13 3L9 7M6.5 13H3V9.5M3 13l4-4"/></svg></button>
+      </div>
+    </div>
+    <div class="tpm-tools">
+      <div>
+      <select class="tpm-select" id="yaxis" aria-label="Quality measure">
+        <option value="index">Intelligence index</option>
+        <option value="agent_arena">Agent Arena index</option>
+        <option value="vals_index">Vals Index</option>
+      </select>
+      <select class="tpm-select" id="xaxis" aria-label="What to count">
+        <option value="average">Tasks per week</option>
+        <option value="capped">Capped week</option>
+        <option value="fee">Per dollar of fee</option>
+      </select>
+      </div>
+      <div>
+      <label class="tpm-chip tpm-switch"><input type="checkbox" switch data-layer="frontier" checked>Frontier</label>
+      <label class="tpm-chip tpm-switch"><input type="checkbox" switch data-layer="lines" checked>Effort lines</label>
+      <label class="tpm-chip tpm-switch"><input type="checkbox" switch data-layer="labels" checked>Names</label>
+      <label class="tpm-chip tpm-switch"><input type="checkbox" switch data-layer="lanes">By plan</label>
+      </div>
+    </div>
+    <div class="tpm-split">
+      <div class="tpm-plot">
+        <div class="tpm-chart" data-draw="scatter" tabindex="-1"></div>
+        <div class="tpm-plot-actions">
+          <button type="button" class="tpm-chip" id="pin-clear" hidden>Clear highlights</button>
+          <button type="button" class="tpm-chip" id="zoom-reset" hidden>Reset zoom</button>
+        </div>
+      </div>
+      <div class="tpm-rail" data-draw="rail" role="group" aria-label="Best setup on each plan"></div>
+    </div>
+  </section>
+
+  <section class="tpm-card" id="ranking">
+    <div class="tpm-head">
+      <div>
+        <div class="tpm-h2-row"><h2 id="ranking-title">Every setup</h2><span class="tpm-hint"><button type="button" class="tpm-info" aria-label="About this ranking" aria-expanded="false" aria-controls="hint-ranking">i</button><div class="tpm-hint-pop" role="note" id="hint-ranking" hidden><p class="tpm-sub">Every setup at or above the score you picked.</p></div></span></div>
+      </div>
+      <p class="tpm-sub" id="ranking-unit"></p>
+    </div>
+    <div class="tpm-bars" data-draw="bars"></div>
+    <button type="button" class="tpm-chip tpm-more" id="ranking-more" hidden></button>
+  </section>
+
+  <section class="tpm-card" id="plans">
+    <div>
+      <div class="tpm-h2-row"><h2>Allowances by plan</h2><span class="tpm-hint"><button type="button" class="tpm-info" aria-label="About the allowances and how to read these numbers" aria-expanded="false" aria-controls="hint-notes">i</button></span></div>
+    </div>
+    <div class="tpm-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Plan</th>
+            <th class="num">Fee / mo</th>
+            <th class="num">Allowance / wk</th>
+            <th class="num">Allowance / mo</th>
+            <th>Basis</th>
+          </tr>
+        </thead>
+        <tbody data-draw="plans-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="tpm-hint-store"><div class="tpm-hint-pop" role="note" id="hint-weeks" hidden><p class="tpm-sub">Untick a row to hide that setup everywhere.</p><p class="tpm-sub">Avg week spreads the month evenly. Capped week is the most one week can hold before the weekly limit stops you, and is blank where that limit is unknown.</p></div></div>
+
+  <section class="tpm-card" id="table">
+    <div>
+      <div class="tpm-h2-row"><h2>Full export</h2><span class="tpm-hint"><button type="button" class="tpm-info" aria-label="About this table and the weekly figures" aria-expanded="false" aria-controls="hint-weeks">i</button></span></div>
+    </div>
+    <div class="tpm-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="pick">Show</th>
+            <th>Plan</th>
+            <th>Model</th>
+            <th>Effort</th>
+            <th class="num">Index</th>
+            <th class="num">Agent Arena</th>
+            <th class="num">Vals Index</th>
+            <th class="num">Arena $ / task</th>
+            <th class="num">$ / task</th>
+            <th class="num">Avg week</th>
+            <th class="num">Capped week</th>
+            <th class="num">Tasks / mo</th>
+            <th class="num">Tasks / $ fee</th>
+            <th class="num">Allowance</th>
+          </tr>
+        </thead>
+        <tbody data-draw="table-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="tpm-hint-store"><div class="tpm-hint-pop" role="note" id="hint-notes" hidden><p class="tpm-sub">What each plan is worth at API prices, if you use all of it.</p><p class="tpm-sub">Cost per task blends Artificial Analysis, FrontierCode, Terminal-Bench and Agent Arena. Arena counts double because its costs come from real sessions, and Terminal-Bench counts half.</p><p class="tpm-sub">Scores not yet on Intelligence Index v5.1 are scaled from v5.0.2 and marked *.</p><p class="tpm-sub">DeepSeek is priced at its average of peak and off-peak rates.</p><p class="tpm-sub">Temporary boosts and discounts are left out.</p></div></div>
+  <footer class="tpm-foot">
+    <span>Made by <a href="https://error.tuxcord.net">ErrorNoInternet</a></span>
+    <a href="https://github.com/ErrorNoInternet/subsidy-index">Source on GitHub</a>
+  </footer>
+</div>
+</div>
+</main>
+<div id="windows" data-draw="windows"></div>
+<div class="tpm-toast" id="toast" role="status"></div>
+</body>
+</html>

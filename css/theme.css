@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light dark;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --cds-gap-xs: 4px;
+  --cds-gap-sm: 8px;
+  --cds-gap-md: 12px;
+  --cds-gap-lg: 20px;
+  --cds-pad-md: 14px;
+  --cds-pad-lg: 16px;
+  --cds-font-size-caption: 0.8125rem;
+  --cds-font-weight-medium: 500;
+  --cds-radius: 10px;
+  --cds-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: linear(0, 0.32 11%, 0.72 21%, 0.95 30%, 1.04 38%, 1.06 45%, 1.03 58%, 1 74%, 1);
+  --color-bg: #faf9f7;
+  --color-panel: #ffffff;
+  --color-fg: #1f1e1d;
+  --color-fg-muted: #6b6a66;
+  --color-border-line: #e5e3df;
+  --color-warn: #b45309;
+  --color-bad: #dc2626;
+  --cds-text-secondary: var(--color-fg-muted);
+  --cds-chart-axis: #c9c6c0;
+  --cds-chart-grid: #ecebe8;
+  --cds-surface-popover: #ffffff;
+  --cds-border: #dcd9d4;
+  --cds-shadow-popover: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #1a1a19;
+    --color-panel: #232322;
+    --color-fg: #ecebe8;
+    --color-fg-muted: #a3a19c;
+    --color-border-line: #3a3936;
+    --color-warn: #f59e0b;
+    --color-bad: #f87171;
+    --cds-chart-axis: #57554f;
+    --cds-chart-grid: #2f2e2c;
+    --cds-surface-popover: #2a2a29;
+    --cds-border: #45433f;
+    --cds-shadow-popover: 0 8px 24px rgb(0 0 0 / 0.5);
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font: 15px/1.5 var(--font-sans);
+  accent-color: var(--color-fg);
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+
+.tpm-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: var(--cds-font-size-caption);
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-line);
+  border-radius: 999px;
+  background: var(--color-panel);
+  color: var(--color-fg);
+  cursor: pointer;
+}
