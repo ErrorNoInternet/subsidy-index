@@ -351,6 +351,7 @@ MODELS = [
     ("hy-4", "OpenKodo Pro", 19.9, 20.0, PUBLISHED),
     ("hy-4-flash", "OpenKodo Pro", 19.9, 20.0, PUBLISHED),
     ("deepseek-v4.1-flash-1214", "OpenDesign Go", 10.0, 140.0, PUBLISHED),
+    ("deepseek-v4.1-flash-eco", "OpenDesign Go", 10.0, 220.0, PUBLISHED),
     ("deepseek-v4-pro-0813", "OpenDesign Go", 10.0, 60.0, PUBLISHED),
     ("glm-5.3-flash", "OpenDesign Go", 10.0, 60.0, PUBLISHED),
     ("minimax-m3.1", "OpenDesign Go", 10.0, 60.0, PUBLISHED),
@@ -360,6 +361,7 @@ MODELS = [
     ("hy-4", "OpenDesign Go", 10.0, 60.0, PUBLISHED),
     ("hy-4-flash", "OpenDesign Go", 10.0, 60.0, PUBLISHED),
     ("deepseek-v4.1-flash-1214", "OpenDesign Go Plus", 20.0, 190.0, PUBLISHED),
+    ("deepseek-v4.1-flash-eco", "OpenDesign Go Plus", 20.0, 290.0, PUBLISHED),
     ("deepseek-v4-pro-0813", "OpenDesign Go Plus", 20.0, 80.0, PUBLISHED),
     ("glm-5.3-flash", "OpenDesign Go Plus", 20.0, 80.0, PUBLISHED),
     ("minimax-m3.1", "OpenDesign Go Plus", 20.0, 80.0, PUBLISHED),
@@ -369,6 +371,7 @@ MODELS = [
     ("hy-4", "OpenDesign Go Plus", 20.0, 80.0, PUBLISHED),
     ("hy-4-flash", "OpenDesign Go Plus", 20.0, 80.0, PUBLISHED),
     ("deepseek-v4.1-flash-1214", "OpenDesign Go Pro", 100.0, 425.0, PUBLISHED),
+    ("deepseek-v4.1-flash-eco", "OpenDesign Go Pro", 100.0, 660.0, PUBLISHED),
     ("deepseek-v4-pro-0813", "OpenDesign Go Pro", 100.0, 180.0, PUBLISHED),
     ("glm-5.3-flash", "OpenDesign Go Pro", 100.0, 180.0, PUBLISHED),
     ("minimax-m3.1", "OpenDesign Go Pro", 100.0, 180.0, PUBLISHED),
@@ -378,6 +381,7 @@ MODELS = [
     ("hy-4", "OpenDesign Go Pro", 100.0, 180.0, PUBLISHED),
     ("hy-4-flash", "OpenDesign Go Pro", 100.0, 180.0, PUBLISHED),
     ("deepseek-v4.1-flash-1214", "OpenDesign Go Max", 200.0, 710.0, PUBLISHED),
+    ("deepseek-v4.1-flash-eco", "OpenDesign Go Max", 200.0, 1110.0, PUBLISHED),
     ("deepseek-v4-pro-0813", "OpenDesign Go Max", 200.0, 300.0, PUBLISHED),
     ("glm-5.3-flash", "OpenDesign Go Max", 200.0, 300.0, PUBLISHED),
     ("minimax-m3.1", "OpenDesign Go Max", 200.0, 300.0, PUBLISHED),
@@ -478,8 +482,10 @@ PROXY_BENCHMARKS = {
 
 EFFORT_ALIASES = {"hy-4": {"default": "high"}}
 
-BENCHMARK_IDS = {}
-MODEL_NAMES = {}
+BENCHMARK_IDS = {"deepseek-v4.1-flash-eco": "deepseek-v4.1-flash-1214"}
+MODEL_NAMES = {
+    "deepseek-v4.1-flash-eco": "DeepSeek V4.1 Flash Eco",
+}
 AA_COST_ESTIMATES = {}
 
 
