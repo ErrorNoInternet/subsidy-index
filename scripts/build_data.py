@@ -29,7 +29,12 @@ ARENA_ID = "arena-agent"
 VALS_ID = "vals-index-v2"
 DEEPSEEK_PEAK_HOURS_PER_WEEK = 35
 DEEPSEEK_PRICE_RATE = 0.5 + 0.5 * DEEPSEEK_PEAK_HOURS_PER_WEEK / (7 * 24)
-DEEPSEEK_FLAT_PEAK_PLANS = set()
+DEEPSEEK_FLAT_PEAK_PLANS = {
+    "OpenDesign Go",
+    "OpenDesign Go Plus",
+    "OpenDesign Go Pro",
+    "OpenDesign Go Max",
+}
 
 WOKEY_LATEST = "measured by wokey, 32 accounts, week to 21 Dec"
 WOKEY_PLUS = "measured by wokey, 211 accounts, week to 14 Dec"
@@ -202,6 +207,10 @@ VENDOR_PLANS = {
     "OpenKodo Lite",
     "OpenKodo Go",
     "OpenKodo Pro",
+    "OpenDesign Go",
+    "OpenDesign Go Plus",
+    "OpenDesign Go Pro",
+    "OpenDesign Go Max",
 }
 
 MODELS = [
@@ -341,6 +350,42 @@ MODELS = [
     ("deepseek-v4-pro-0813", "OpenKodo Pro", 19.9, 30.0, PUBLISHED),
     ("hy-4", "OpenKodo Pro", 19.9, 20.0, PUBLISHED),
     ("hy-4-flash", "OpenKodo Pro", 19.9, 20.0, PUBLISHED),
+    ("deepseek-v4.1-flash-1214", "OpenDesign Go", 10.0, 140.0, PUBLISHED),
+    ("deepseek-v4-pro-0813", "OpenDesign Go", 10.0, 60.0, PUBLISHED),
+    ("glm-5.3-flash", "OpenDesign Go", 10.0, 60.0, PUBLISHED),
+    ("minimax-m3.1", "OpenDesign Go", 10.0, 60.0, PUBLISHED),
+    ("minimax-m4", "OpenDesign Go", 10.0, 60.0, PUBLISHED),
+    ("claude-haiku-5.5", "OpenDesign Go", 10.0, 15.0, PUBLISHED),
+    ("gpt-6-luna", "OpenDesign Go", 10.0, 15.0, PUBLISHED),
+    ("hy-4", "OpenDesign Go", 10.0, 60.0, PUBLISHED),
+    ("hy-4-flash", "OpenDesign Go", 10.0, 60.0, PUBLISHED),
+    ("deepseek-v4.1-flash-1214", "OpenDesign Go Plus", 20.0, 190.0, PUBLISHED),
+    ("deepseek-v4-pro-0813", "OpenDesign Go Plus", 20.0, 80.0, PUBLISHED),
+    ("glm-5.3-flash", "OpenDesign Go Plus", 20.0, 80.0, PUBLISHED),
+    ("minimax-m3.1", "OpenDesign Go Plus", 20.0, 80.0, PUBLISHED),
+    ("minimax-m4", "OpenDesign Go Plus", 20.0, 80.0, PUBLISHED),
+    ("claude-haiku-5.5", "OpenDesign Go Plus", 20.0, 20.0, PUBLISHED),
+    ("gpt-6-luna", "OpenDesign Go Plus", 20.0, 20.0, PUBLISHED),
+    ("hy-4", "OpenDesign Go Plus", 20.0, 80.0, PUBLISHED),
+    ("hy-4-flash", "OpenDesign Go Plus", 20.0, 80.0, PUBLISHED),
+    ("deepseek-v4.1-flash-1214", "OpenDesign Go Pro", 100.0, 425.0, PUBLISHED),
+    ("deepseek-v4-pro-0813", "OpenDesign Go Pro", 100.0, 180.0, PUBLISHED),
+    ("glm-5.3-flash", "OpenDesign Go Pro", 100.0, 180.0, PUBLISHED),
+    ("minimax-m3.1", "OpenDesign Go Pro", 100.0, 180.0, PUBLISHED),
+    ("minimax-m4", "OpenDesign Go Pro", 100.0, 180.0, PUBLISHED),
+    ("claude-haiku-5.5", "OpenDesign Go Pro", 100.0, 45.0, PUBLISHED),
+    ("gpt-6-luna", "OpenDesign Go Pro", 100.0, 45.0, PUBLISHED),
+    ("hy-4", "OpenDesign Go Pro", 100.0, 180.0, PUBLISHED),
+    ("hy-4-flash", "OpenDesign Go Pro", 100.0, 180.0, PUBLISHED),
+    ("deepseek-v4.1-flash-1214", "OpenDesign Go Max", 200.0, 710.0, PUBLISHED),
+    ("deepseek-v4-pro-0813", "OpenDesign Go Max", 200.0, 300.0, PUBLISHED),
+    ("glm-5.3-flash", "OpenDesign Go Max", 200.0, 300.0, PUBLISHED),
+    ("minimax-m3.1", "OpenDesign Go Max", 200.0, 300.0, PUBLISHED),
+    ("minimax-m4", "OpenDesign Go Max", 200.0, 300.0, PUBLISHED),
+    ("claude-haiku-5.5", "OpenDesign Go Max", 200.0, 75.0, PUBLISHED),
+    ("gpt-6-luna", "OpenDesign Go Max", 200.0, 75.0, PUBLISHED),
+    ("hy-4", "OpenDesign Go Max", 200.0, 300.0, PUBLISHED),
+    ("hy-4-flash", "OpenDesign Go Max", 200.0, 300.0, PUBLISHED),
     ("qwen-4-max", "Qwen Token Standard", 18.0, 88.0, SUBSIDIES),
     ("qwen-3.8-max", "Qwen Token Standard", 18.0, 141.0, SUBSIDIES),
     ("claude-haiku-5.5", "Claude Ultra", 200.0, 8861.0, CLAUDE_ULTRA),

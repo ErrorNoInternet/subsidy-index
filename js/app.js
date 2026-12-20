@@ -1,5 +1,5 @@
 window.tpm = {
-  planOrder: ['Claude Pro', 'Google AI Pro', 'ChatGPT Plus', 'GLM Coding Lite', 'MiniMax Token Plus', 'OpenCode Go', 'OpenKodo Lite', 'OpenKodo Go', 'OpenKodo Pro', 'Qwen Token Standard', 'Kimi Plus', 'Claude Max 5x', 'ChatGPT Pro 100', 'Google AI Ultra 5x', 'GLM Coding Pro', 'Kimi Code Max', 'Command Code GOAT', 'Command Code Max 10x', 'Claude Ultra', 'ChatGPT Pro 200', 'Google AI Ultra 20x', 'GLM Coding Max', 'Kimi Ultra'],
+  planOrder: ['Claude Pro', 'Google AI Pro', 'ChatGPT Plus', 'GLM Coding Lite', 'MiniMax Token Plus', 'OpenCode Go', 'OpenKodo Lite', 'OpenKodo Go', 'OpenKodo Pro', 'OpenDesign Go', 'OpenDesign Go Plus', 'Qwen Token Standard', 'Kimi Plus', 'Claude Max 5x', 'ChatGPT Pro 100', 'OpenDesign Go Pro', 'Google AI Ultra 5x', 'GLM Coding Pro', 'Kimi Code Max', 'Command Code GOAT', 'Command Code Max 10x', 'Claude Ultra', 'ChatGPT Pro 200', 'OpenDesign Go Max', 'Google AI Ultra 20x', 'GLM Coding Max', 'Kimi Ultra'],
   brandColors: {
     'Claude Pro': '#d97757',
     'Claude Max 5x': '#d97757',
@@ -22,6 +22,10 @@ window.tpm = {
     'OpenKodo Lite': '#d9f99d',
     'OpenKodo Go': '#bef264',
     'OpenKodo Pro': '#a3e635',
+    'OpenDesign Go': '#d8c7ff',
+    'OpenDesign Go Plus': '#c29dff',
+    'OpenDesign Go Pro': '#a578ff',
+    'OpenDesign Go Max': '#8b5cf6',
   },
   color(plan) {
     const brand = window.tpm.brandColors[plan];
