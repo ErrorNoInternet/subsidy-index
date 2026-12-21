@@ -52,6 +52,7 @@ FABLE = "estimate: half of the plan, at most"
 COMMAND_CODE_BOOST = "estimate: boosted credits"
 WOKEY_PRO_200 = "measured by wokey, 9 accounts, week to 14 Dec"
 CLAUDE_ULTRA = "measured by wokey, 13 accounts, week to 21 Dec"
+CLAUDE_56 = "estimate: same as Claude 5.5"
 GOOGLE_ULTRA_20 = "measured by wokey, 33 accounts, 1 to 5 Dec"
 GLM_MAX = "estimate: 14x Lite"
 KIMI_ULTRA = "estimate: 2x Code Max"
@@ -110,9 +111,13 @@ MYPRIORS_ALLOWANCES = {
     ("claude-haiku-5.5", "Claude Max 5x"): (3840.0, MYPRIORS, False),
     ("claude-opus-5.5", "Claude Max 5x"): (5730.0, MYPRIORS, False),
     ("claude-sonnet-5.5", "Claude Max 5x"): (4210.0, MYPRIORS, False),
+    ("claude-opus-5.6", "Claude Max 5x"): (5730.0, MYPRIORS, True),
+    ("claude-sonnet-5.6", "Claude Max 5x"): (4210.0, MYPRIORS, True),
     ("claude-haiku-5.5", "Claude Pro"): (934.0, MYPRIORS, False),
     ("claude-opus-5.5", "Claude Pro"): (1178.0, MYPRIORS, False),
     ("claude-sonnet-5.5", "Claude Pro"): (838.0, MYPRIORS, False),
+    ("claude-opus-5.6", "Claude Pro"): (1178.0, MYPRIORS, True),
+    ("claude-sonnet-5.6", "Claude Pro"): (838.0, MYPRIORS, True),
     ("glm-5.3", "GLM Coding Lite"): (127.4, MYPRIORS_GLM, False),
     ("glm-5.3-flash", "GLM Coding Lite"): (44.2, MYPRIORS_GLM, False),
     ("glm-5.3", "GLM Coding Pro"): (764.3, MYPRIORS_GLM, False),
@@ -136,6 +141,8 @@ MYPRIORS_ALLOWANCES = {
     ("gpt-6-luna", "ChatGPT Pro 200"): (2705.7, MYPRIORS, False),
     ("claude-opus-5.5", "Claude Ultra"): (11719.9, MYPRIORS, False),
     ("claude-sonnet-5.5", "Claude Ultra"): (8540.1, MYPRIORS, False),
+    ("claude-opus-5.6", "Claude Ultra"): (11719.9, MYPRIORS, True),
+    ("claude-sonnet-5.6", "Claude Ultra"): (8540.1, MYPRIORS, True),
     ("claude-haiku-5.5", "Claude Ultra"): (7679.9, MYPRIORS, True),
     ("claude-fable-5.2", "Claude Ultra"): (2460.0, MYPRIORS, True),
     ("gemini-4-neon", "Google AI Ultra 20x"): (10439.5, MYPRIORS, False),
@@ -217,6 +224,8 @@ MODELS = [
     ("claude-haiku-5.5", "Claude Pro", 20.0, 925.0, WOKEY_LATEST),
     ("claude-sonnet-5.5", "Claude Pro", 20.0, 925.0, WOKEY_LATEST),
     ("claude-opus-5.5", "Claude Pro", 20.0, 925.0, WOKEY_LATEST),
+    ("claude-sonnet-5.6", "Claude Pro", 20.0, 925.0, CLAUDE_56),
+    ("claude-opus-5.6", "Claude Pro", 20.0, 925.0, CLAUDE_56),
     ("gpt-6.3-astra", "ChatGPT Plus", 20.0, 594.0, WOKEY_PLUS),
     ("gpt-6.2-astra", "ChatGPT Plus", 20.0, 594.0, WOKEY_PLUS),
     ("gpt-6.2-sol", "ChatGPT Plus", 20.0, 594.0, WOKEY_PLUS),
@@ -227,6 +236,8 @@ MODELS = [
     ("claude-haiku-5.5", "Claude Max 5x", 100.0, 3402.0, WOKEY_MAX),
     ("claude-sonnet-5.5", "Claude Max 5x", 100.0, 3402.0, WOKEY_MAX),
     ("claude-opus-5.5", "Claude Max 5x", 100.0, 3402.0, WOKEY_MAX),
+    ("claude-sonnet-5.6", "Claude Max 5x", 100.0, 3402.0, CLAUDE_56),
+    ("claude-opus-5.6", "Claude Max 5x", 100.0, 3402.0, CLAUDE_56),
     ("gpt-6.3-astra", "ChatGPT Pro 100", 100.0, 1992.0, PRO_100),
     ("gpt-6.2-astra", "ChatGPT Pro 100", 100.0, 1992.0, PRO_100),
     ("gpt-6.2-sol", "ChatGPT Pro 100", 100.0, 1992.0, PRO_100),
@@ -247,6 +258,7 @@ MODELS = [
     ("qwen-3.8-max", "Command Code GOAT", 10.0, 20.0, PUBLISHED),
     ("claude-haiku-5.5", "Command Code GOAT", 10.0, 20.0, PUBLISHED),
     ("claude-sonnet-5.5", "Command Code GOAT", 10.0, 10.0, PUBLISHED),
+    ("claude-sonnet-5.6", "Command Code GOAT", 10.0, 10.0, PUBLISHED),
     ("gpt-6-luna", "Command Code GOAT", 10.0, 20.0, PUBLISHED),
     ("deepseek-v4.1-flash-1214", "Command Code Max 10x", 100.0, 150.0, PUBLISHED),
     ("glm-5.3-flash", "Command Code Max 10x", 100.0, 150.0, PUBLISHED),
@@ -258,8 +270,10 @@ MODELS = [
     ("qwen-3.8-max", "Command Code Max 10x", 100.0, 150.0, PUBLISHED),
     ("claude-haiku-5.5", "Command Code Max 10x", 100.0, 150.0, PUBLISHED),
     ("claude-sonnet-5.5", "Command Code Max 10x", 100.0, 150.0, PUBLISHED),
+    ("claude-sonnet-5.6", "Command Code Max 10x", 100.0, 150.0, PUBLISHED),
     ("gpt-6-luna", "Command Code Max 10x", 100.0, 150.0, PUBLISHED),
     ("claude-opus-5.5", "Command Code Max 10x", 100.0, 100.0, PUBLISHED),
+    ("claude-opus-5.6", "Command Code Max 10x", 100.0, 100.0, PUBLISHED),
     ("gemini-4-neon", "Command Code Max 10x", 100.0, 100.0, PUBLISHED),
     ("gpt-6.3-astra", "Command Code Max 10x", 100.0, 100.0, PUBLISHED),
     ("gpt-6.2-astra", "Command Code Max 10x", 100.0, 100.0, PUBLISHED),
@@ -395,6 +409,8 @@ MODELS = [
     ("claude-haiku-5.5", "Claude Ultra", 200.0, 8861.0, CLAUDE_ULTRA),
     ("claude-sonnet-5.5", "Claude Ultra", 200.0, 8861.0, CLAUDE_ULTRA),
     ("claude-opus-5.5", "Claude Ultra", 200.0, 8861.0, CLAUDE_ULTRA),
+    ("claude-sonnet-5.6", "Claude Ultra", 200.0, 8861.0, CLAUDE_56),
+    ("claude-opus-5.6", "Claude Ultra", 200.0, 8861.0, CLAUDE_56),
     ("claude-fable-5.2", "Claude Ultra", 200.0, 4430.5, FABLE),
     ("gpt-6.3-astra", "ChatGPT Pro 200", 200.0, 3984.0, WOKEY_PRO_200),
     ("gpt-6.2-astra", "ChatGPT Pro 200", 200.0, 3984.0, WOKEY_PRO_200),
