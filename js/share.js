@@ -3,6 +3,13 @@
   const toast = document.querySelector('#toast');
   const controls = { y: '#yaxis', x: '#xaxis', source: '#source' };
   const sets = ['efforts', 'models', 'plans', 'flags', 'variants', 'keys'];
+  const known = {
+    efforts: (row) => row.effort,
+    models: (row) => row.model,
+    plans: (row) => row.plan,
+    variants: (row) => `${row.model}|${row.effort}`,
+    keys: (row) => row.key,
+  };
   const layers = ['frontier', 'lines', 'labels'];
   const lanesBox = document.querySelector('[data-layer="lanes"]');
   const defaults = new Map(Object.entries(controls).map(([name, selector]) => [name, document.querySelector(selector).value]));
@@ -62,9 +69,23 @@
     }
   };
 
+  const dropUnknown = () => {
+    const { status, data } = dash.data('tasks');
+    if (status !== 'ok') return false;
+    const dropped = Object.entries(known).flatMap(([name, of]) => {
+      const values = new Set(data.map(of));
+      return [...tpm.filter[name]].filter((value) => !values.has(value) && tpm.filter[name].delete(value));
+    });
+    return dropped.length > 0;
+  };
+
   read();
+  dash.ready.then(() => {
+    if (dropUnknown()) tpm.refresh();
+  });
   window.addEventListener('hashchange', () => {
     read();
+    dropUnknown();
     tpm.refresh();
   });
   for (const type of ['click', 'change', 'input']) document.addEventListener(type, tpm.saveView);

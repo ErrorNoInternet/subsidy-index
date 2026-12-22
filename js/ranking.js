@@ -57,7 +57,7 @@
     more.hidden = ranked.length <= shortLength;
     more.textContent = tpm.view.isRankingOpen ? `Show the top ${shortLength}` : `Show all ${ranked.length}`;
     if (!ranked.length) {
-      tpm.empty(el);
+      tpm.empty(el, floor);
       return;
     }
     const shown = tpm.view.isRankingOpen ? ranked : ranked.slice(0, shortLength);

@@ -85,7 +85,8 @@
     size(move(join.select('.tpm-step-edge')));
     all.select('title').text(({ row }) => `${tpm.label(row)} on ${row.plan}: ${tpm.fmt.tasks(tpm.tasks(row))} tasks a ${tpm.period}`);
     const fit = (name, texts) => all.select(name).each(function write(step) {
-      const room = right(step) - left(step) - 10;
+      const isBelow = y(tpm.tasks(step.row)) + Number(this.getAttribute('y')) > height - 4;
+      const room = isBelow ? 0 : right(step) - left(step) - 10;
       for (const text of [...texts(step.row), '']) {
         this.textContent = text;
         if (this.getComputedTextLength() <= room) return;

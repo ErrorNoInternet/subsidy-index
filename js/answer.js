@@ -90,7 +90,7 @@
       tpm.countStop(part('tasks'), '—');
       part('mark').textContent = '';
       part('fee').textContent = ' ';
-      part('reason').textContent = isScored ? `None of the $${tpm.tier} setups left by your filters scores ${f.int(floor)} or more.` : `Your filters leave no $${tpm.tier} setups with ${{ index: 'an intelligence index', agent_arena: 'an Arena score', vals_index: 'a Vals score' }[measure]}.`;
+      part('reason').textContent = !rows.length ? `Your filters leave no $${tpm.tier} setups.` : isScored ? `None of the $${tpm.tier} setups left by your filters scores ${f.int(floor)} or more.` : `Your filters leave no $${tpm.tier} setups with ${{ index: 'an intelligence index', agent_arena: 'an Arena score', vals_index: 'a Vals score' }[measure]}.`;
       fix.hidden = !isScored;
       tpm.moveMarker();
       return;

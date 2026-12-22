@@ -311,6 +311,7 @@
   }, true);
 
   window.addEventListener('resize', () => {
+    if (sheet.matches) for (const item of open.slice(0, -1)) close(item);
     for (const item of open) moveTo(item, item.left, item.top);
   });
 })();

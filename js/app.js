@@ -81,7 +81,7 @@ window.tpm = {
     return rows;
   },
   label: (row) => `${row.model} ${row.effort}${row.is_estimated ? '*' : ''}${row.is_usage_estimated ? '†' : ''}`,
-  fmt: { int: d3.format(','), usd: d3.format('$,.4~f'), dec: d3.format(',.1f'), pct: (value) => `${d3.format('.1~f')(value)}%`, tasks: (value) => (value < 10 ? d3.format(',.1~f')(value) : d3.format(',.0f')(value)) },
+  fmt: { int: d3.format(','), usd: d3.format('$,.4~f'), dec: d3.format(',.1f'), rate: (value) => d3.format(value < 1 ? '.1~g' : ',.1f')(value), pct: (value) => `${d3.format('.1~f')(value)}%`, tasks: (value) => (value < 10 ? d3.format(',.1~f')(value) : d3.format(',.0f')(value)) },
   failed(el) {
     const r = dash.data('tasks');
     if (r.status === 'error') {
@@ -186,7 +186,7 @@ dash.draw('table-body', (el) => {
       [f.tasks(row.tasks_per_week), 'num'],
       [row.tasks_per_week_max == null ? '' : f.tasks(row.tasks_per_week_max), 'num'],
       [f.tasks(row.tasks_per_month), 'num'],
-      [f.dec(row.tasks_per_fee_usd), 'num'],
+      [f.rate(row.tasks_per_month / row.fee_usd), 'num'],
       [`$${f.int(row.allowance_usd)}`, 'num'],
     ];
     cells.forEach(([v, cls], i) => {
@@ -247,10 +247,19 @@ window.tpm.plans = () => {
       return { plan: p.plan, high: p.high, fee_usd: p.fee_usd, allowance_week: p.low === p.high ? week(p.low) : `${week(p.low)}–${week(p.high)}`, allowance: p.low === p.high ? month(p.low) : `${month(p.low)}–${month(p.high)}`, basis: [...p.notes].join('; ') };
     });
 };
-window.tpm.empty = (el) => {
+window.tpm.emptyText = (floor) => {
+  const rows = window.tpm.rows();
+  const { measure } = window.tpm.view;
+  const scored = rows.filter((row) => row[measure] != null);
+  if (!rows.length) return 'No setups match the filters.';
+  if (!scored.length) return 'None of these setups has a score on this measure.';
+  if (floor != null && !scored.some((row) => row[measure] >= floor)) return `None of these setups scores ${window.tpm.fmt.int(floor)} or more.`;
+  return 'None of these setups has a known weekly cap.';
+};
+window.tpm.empty = (el, floor) => {
   const msg = document.createElement('p');
   msg.className = 'tpm-sub';
-  msg.textContent = 'No setups match the filters.';
+  msg.textContent = window.tpm.emptyText(floor);
   el.replaceChildren(msg);
 };
 window.tpm.names = [
@@ -360,7 +369,7 @@ document.querySelector('#table tbody').addEventListener('change', (event) => {
 window.tpm.quantity = () => ({
   average: { name: `tasks per ${window.tpm.period}`, value: window.tpm.tasks, format: window.tpm.fmt.tasks },
   capped: { name: 'tasks in a capped week', value: (row) => row.tasks_per_week_max, format: window.tpm.fmt.tasks },
-  fee: { name: 'tasks per dollar of fee', value: (row) => row.tasks_per_month / row.fee_usd, format: window.tpm.fmt.dec },
+  fee: { name: 'tasks per dollar of fee', value: (row) => row.tasks_per_month / row.fee_usd, format: window.tpm.fmt.rate },
 }[document.querySelector('#xaxis').value]);
 window.tpm.setPeriod = (period) => {
   window.tpm.period = period;
@@ -620,7 +629,6 @@ dash.draw('filter-status', (el) => {
     const { models: chosen } = tpm.filter;
     const models = [...new Set(tierRows.map((row) => row.model))]
       .sort((a, b) => tpm.lab(a).name.localeCompare(tpm.lab(b).name) || a.localeCompare(b, undefined, { numeric: true }));
-    for (const model of [...chosen]) if (!models.includes(model)) chosen.delete(model);
     const effortsOf = new Map(models.map((model) => [model, [...new Set(tierRows.filter((row) => row.model === model).map((row) => row.effort))].sort((a, b) => rank(a) - rank(b))]));
     const key = models.map((model) => `${model}:${effortsOf.get(model).join(',')}`).join('|');
     const scrollTop = el.scrollTop;

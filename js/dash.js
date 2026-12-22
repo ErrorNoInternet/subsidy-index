@@ -15,7 +15,7 @@ window.dash = (() => {
 
   const isPageReady = new Promise((resolve) => document.addEventListener('DOMContentLoaded', resolve, { once: true }));
 
-  fetch('data/tasks.json')
+  const ready = fetch('data/tasks.json')
     .then((response) => {
       if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
       return Promise.all([response.json(), isPageReady]);
@@ -32,5 +32,5 @@ window.dash = (() => {
       for (const name of draws.keys()) run(name);
     });
 
-  return { draw, data: (name) => sources[name] };
+  return { draw, data: (name) => sources[name], ready };
 })();
