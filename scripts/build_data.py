@@ -56,6 +56,7 @@ CLAUDE_56 = "estimate: same as Claude 5.5"
 GOOGLE_ULTRA_20 = "measured by wokey, 33 accounts, 1 to 5 Dec"
 GLM_MAX = "estimate: 14x Lite"
 KIMI_ULTRA = "estimate: 2x Code Max"
+KIMI_FLASH_MAX = "estimate: quota measured on 1 account"
 KIMI_PLUS = "estimate: a seventh of Code Max"
 MYPRIORS = "mypriors, read 21 Dec"
 MYPRIORS_GLM = "mypriors, read 18 Dec"
@@ -287,6 +288,7 @@ MODELS = [
     ("glm-5.3", "GLM Coding Pro", 74.7, 894.0, GLM_PRO),
     ("glm-5.3-flash", "GLM Coding Pro", 74.7, 306.0, GLM_PRO),
     ("kimi-k3.1", "Kimi Code Max", 97.1, 525.0, KIMI_MAX),
+    ("kimi-k3.2", "Kimi Code Max", 97.1, 146.0, KIMI_FLASH_MAX),
     (
         "gemini-4-neon",
         "Google AI Pro",
@@ -327,6 +329,7 @@ MODELS = [
         75.0,
         KIMI_PLUS,
     ),
+    ("kimi-k3.2", "Kimi Plus", 19.0, 20.9, KIMI_PLUS),
     ("minimax-m4", "MiniMax Token Plus", 22.0, 125.0, "estimate: same as MiniMax M3"),
     (
         "minimax-m3.1",
@@ -426,6 +429,7 @@ MODELS = [
     ("glm-5.3", "GLM Coding Max", 149.7, 2086.0, GLM_MAX),
     ("glm-5.3-flash", "GLM Coding Max", 149.7, 714.0, GLM_MAX),
     ("kimi-k3.1", "Kimi Ultra", 194.3, 1050.0, KIMI_ULTRA),
+    ("kimi-k3.2", "Kimi Ultra", 194.3, 292.0, KIMI_ULTRA),
 ]
 
 WEEKS_PER_MONTH = 52 / 12
@@ -484,6 +488,7 @@ ARENA_LEADERBOARD = {
     ("hy-4", "high"): (1151, 0.57),
     ("hy-4-flash", "high"): (1063, 0.03),
     ("kimi-k3.1", "max"): (1162, 1.49),
+    ("kimi-k3.2", "max"): (1250, 0.33),
     ("minimax-m4", "max"): (1219, 0.66),
     ("qwen-3.8-max", "xhigh"): (1105, 1.6),
     ("qwen-4-max", "xhigh"): (1171, 1.91),
@@ -501,8 +506,9 @@ EFFORT_ALIASES = {"hy-4": {"default": "high"}}
 BENCHMARK_IDS = {"deepseek-v4.1-flash-eco": "deepseek-v4.1-flash-1214"}
 MODEL_NAMES = {
     "deepseek-v4.1-flash-eco": "DeepSeek V4.1 Flash Eco",
+    "kimi-k3.2": "Kimi K3.2 Flash",
 }
-AA_COST_ESTIMATES = {}
+AA_COST_ESTIMATES = {("kimi-k3.2", "max"): 0.97}
 
 
 def load(model_id: str, refresh: bool) -> dict:
