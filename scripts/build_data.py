@@ -533,6 +533,9 @@ def load(model_id: str, refresh: bool) -> dict:
         )
         with urllib.request.urlopen(request, timeout=120) as response:
             body = response.read()
+        resolved = json.loads(body)["model"]["id"]
+        if resolved != model_id:
+            raise RuntimeError(f"priors resolved {model_id} to {resolved}")
         with open(path, "wb") as f:
             f.write(body)
     with open(path) as f:
@@ -693,8 +696,6 @@ def rows_for(
 ) -> list[dict]:
     source_id = BENCHMARK_IDS.get(model_id, model_id)
     m = d["model"]
-    if m["id"] != source_id:
-        raise RuntimeError(f"priors resolved {source_id} to {m['id']}")
     proxy_id = PROXY_BENCHMARKS.get(source_id)
     arena = {
         e["effort"]: x["value"]
@@ -835,7 +836,17 @@ def main() -> int:
     all_rows: list[dict] = []
     model_ids = sorted({mid for mid, *_ in MODELS})
     benchmark_ids = sorted({BENCHMARK_IDS.get(mid, mid) for mid in model_ids})
-    data = {mid: load(mid, refresh) for mid in benchmark_ids}
+    data = {}
+    failures = []
+    for mid in benchmark_ids:
+        try:
+            data[mid] = load(mid, refresh)
+        except (KeyError, OSError, RuntimeError, ValueError) as e:
+            failures.append(f"{mid}: {e}")
+    if failures:
+        print("nothing written, failed to load:", *failures, sep="\n", file=sys.stderr)
+        return 1
+
     index_bridge, index_default, cost_bridge, cost_default = bridge_factors(
         benchmark_ids, data
     )
@@ -847,19 +858,16 @@ def main() -> int:
     }
     factors, fallback = cost_factors(benchmark_ids, data, aa_tables)
     for mid, *plan in MODELS:
+        source_id = BENCHMARK_IDS.get(mid, mid)
         try:
-            source_id = BENCHMARK_IDS.get(mid, mid)
             all_rows.extend(
                 rows_for(
                     mid, *plan, factors, fallback, data[source_id], aa_tables[source_id]
                 )
             )
-        except (KeyError, OSError, RuntimeError, ValueError) as e:
-            print(f"skip {mid}: {e}", file=sys.stderr)
-
-    if not all_rows:
-        print("no rows exported", file=sys.stderr)
-        return 1
+        except RuntimeError as e:
+            print(f"nothing written, {mid}: {e}", file=sys.stderr)
+            return 1
 
     all_rows.sort(key=lambda r: -r["tasks_per_month"])
 
