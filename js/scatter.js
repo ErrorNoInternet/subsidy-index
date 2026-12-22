@@ -155,11 +155,13 @@
     const floor = tpm.floor();
     const isOff = isLanes || floor == null;
     const bottom = height - margin.bottom;
-    const at = isOff ? bottom : Math.max(margin.top - 8, Math.min(bottom, y(floor)));
+    const at = isOff ? bottom : Math.max(margin.top, Math.min(bottom, y(floor)));
+    state.floorAt = at;
     layers.veil.style('display', isOff ? 'none' : null).attr('x', margin.left - 8).attr('width', width - margin.left - margin.right + 18);
     move(layers.veil).attr('y', at).attr('height', bottom + 8 - at);
-    layers.floor.style('display', isOff || !inside(floor, y.domain()) ? 'none' : null);
+    layers.floor.style('display', isOff ? 'none' : null);
     move(layers.floor).attr('transform', `translate(0,${at})`);
+    layers.yLabel.attr('x', !isOff && at < margin.top + 10 ? margin.left : 0);
     for (const line of [layers.floor.select('.tpm-floor-line'), layers.floor.select('.tpm-floor-strip')]) line.attr('x', margin.left).attr('width', width - margin.left - margin.right);
     layers.yAxis.selectAll('.tpm-tick text').style('opacity', (tick) => (!isOff && Math.abs(y(tick) - at) < 26 ? 0 : 1));
     if (!isOff) {
@@ -191,7 +193,7 @@
       const isGrip = Boolean(event.target.closest('.tpm-floor-grip'));
       if (event.button !== 0 || (!isGrip && event.pointerType !== 'mouse')) return;
       event.stopPropagation();
-      offset = pointerY(event) - state.y(tpm.floor());
+      offset = pointerY(event) - state.floorAt;
       isMoved = false;
       event.target.setPointerCapture(event.pointerId);
     });
@@ -200,7 +202,7 @@
       if (offset == null) return;
       event.stopPropagation();
       const at = pointerY(event) - offset;
-      if (!isMoved && Math.abs(at - state.y(tpm.floor())) < 3) return;
+      if (!isMoved && Math.abs(at - state.floorAt) < 3) return;
       if (!isMoved) clearFocus();
       isMoved = true;
       floor.classed('is-dragging', true);
