@@ -61,6 +61,7 @@ KIMI_PLUS = "estimate: a seventh of Code Max"
 MYPRIORS = "mypriors, read 22 Dec"
 MYPRIORS_GLM = "mypriors, read 22 Dec"
 MODELDIAL = "ModelDial, read 22 Dec"
+MODELDIAL_56 = "ModelDial, read 23 Dec"
 
 WOKEY_ALLOWANCES = {
     ("claude-haiku-5.5", "Claude Pro"): (925.0, WOKEY_LATEST, False),
@@ -176,8 +177,10 @@ MODELDIAL_ALLOWANCES = {
     ("gpt-6.3-astra", "ChatGPT Pro 100"): (2374.67, MODELDIAL, True),
     ("claude-fable-5.2", "Claude Max 5x"): (1564.77, MODELDIAL, False),
     ("claude-opus-5.5", "Claude Max 5x"): (5725.0, MODELDIAL, False),
+    ("claude-opus-5.6", "Claude Max 5x"): (4256.73, MODELDIAL_56, False),
     ("claude-sonnet-5.5", "Claude Max 5x"): (5919.0, MODELDIAL, False),
     ("claude-opus-5.5", "Claude Pro"): (1178.0, MODELDIAL, False),
+    ("claude-opus-5.6", "Claude Pro"): (851.35, MODELDIAL_56, True),
     ("claude-sonnet-5.5", "Claude Pro"): (1241.0, MODELDIAL, False),
     ("glm-5.3", "GLM Coding Lite"): (150.05, MODELDIAL, False),
     ("glm-5.3-flash", "GLM Coding Lite"): (51.12, MODELDIAL, False),
@@ -201,6 +204,7 @@ MODELDIAL_ALLOWANCES = {
     ("gpt-6.1-sol", "ChatGPT Pro 200"): (4168.0, MODELDIAL, False),
     ("gpt-6.1-terra", "ChatGPT Pro 200"): (4168.0, MODELDIAL, False),
     ("claude-opus-5.5", "Claude Ultra"): (11726.0, MODELDIAL, False),
+    ("claude-opus-5.6", "Claude Ultra"): (8513.46, MODELDIAL_56, True),
     ("claude-sonnet-5.5", "Claude Ultra"): (12529.0, MODELDIAL, False),
     ("claude-fable-5.2", "Claude Ultra"): (3054.57, MODELDIAL, False),
     ("gemini-4-neon", "Google AI Ultra 20x"): (9490.0, MODELDIAL, False),
@@ -500,6 +504,7 @@ ARENA_LEADERBOARD = {
     ("claude-haiku-5.5", "high"): (1116, 0.12),
     ("claude-opus-5.5", "high"): (1293, 2.37),
     ("claude-opus-5.5", "max"): (1393, 7.67),
+    ("claude-opus-5.6", "high"): (1365, None),
     ("claude-sonnet-5.5", "high"): (1235, 0.95),
     ("claude-sonnet-5.5", "max"): (1298, 4.4),
     ("deepseek-v4.1-flash-1214", "max"): (1159, 0.16),
@@ -647,7 +652,7 @@ def measured_costs(
         "arena": {
             effort: cost
             for (mid, effort), (_, cost) in ARENA_LEADERBOARD.items()
-            if mid == model_id
+            if mid == model_id and cost is not None
         },
     }
     for e in d.get("efforts", []):
