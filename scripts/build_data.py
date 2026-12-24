@@ -541,6 +541,17 @@ ARENA_LEADERBOARD = {
 
 AA_WEIGHT = 1.0
 SOURCE_WEIGHTS = {"terminal_bench": 0.5, "frontiercode": 1.0, "arena": 2.0}
+EFFORT_FADE = 0.5
+EFFORT_ORDER = [
+    "none",
+    "minimal",
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max",
+    "persistent",
+]
 
 PROXY_BENCHMARKS = {
     "kimi-k3.1": "frontiercode-2.0-main",
@@ -674,34 +685,71 @@ def geometric_mean(points: list[tuple[float, float]]) -> float:
     return math.exp(sum(w * math.log(v) for w, v in points) / weight)
 
 
+def effort_distance(first: str, second: str) -> int:
+    return abs(EFFORT_ORDER.index(first) - EFFORT_ORDER.index(second))
+
+
+def keep_cost_order(
+    values: dict[str, float], aa_costs: dict[str, float]
+) -> dict[str, float]:
+    groups: list[tuple[list[str], float]] = []
+    for effort in sorted(values, key=aa_costs.__getitem__):
+        group, value = [effort], values[effort]
+        while (
+            groups
+            and aa_costs[groups[-1][0][-1]] * groups[-1][1] > aa_costs[group[0]] * value
+        ):
+            group = groups.pop()[0] + group
+            value = geometric_mean([(1.0, values[e]) for e in group])
+        groups.append((group, value))
+    return {effort: value for group, value in groups for effort in group}
+
+
 def cost_factors(
     model_ids: list[str], data: dict[str, dict], aa_tables: dict[str, dict[str, dict]]
 ) -> tuple[dict[tuple[str, str], dict], dict[str, float]]:
     costs = {mid: measured_costs(mid, data[mid], aa_tables[mid]) for mid in model_ids}
-    ratios: dict[str, dict[tuple[str, str], float]] = {
+    ratios: dict[str, dict[str, dict[str, float]]] = {
         name: {
-            (mid, effort): cost / c["aa"][effort]
+            mid: {
+                effort: cost / c["aa"][effort]
+                for effort, cost in c[name].items()
+                if effort in c["aa"]
+            }
             for mid, c in costs.items()
-            for effort, cost in c[name].items()
-            if effort in c["aa"]
         }
         for name in SOURCE_WEIGHTS
     }
-    scale = {name: statistics.median(r.values()) for name, r in ratios.items()}
+    scale = {
+        name: statistics.median(v for r in by_model.values() for v in r.values())
+        for name, by_model in ratios.items()
+    }
     factors: dict[tuple[str, str], dict] = {}
     for mid, c in costs.items():
+        points: dict[str, list[tuple[float, float]]] = {}
         for effort in c["aa"]:
-            points = [
-                (SOURCE_WEIGHTS[name], ratios[name][mid, effort] / scale[name])
-                for name in SOURCE_WEIGHTS
-                if (mid, effort) in ratios[name]
-            ]
-            if not points:
-                continue
-            values = [value for _, value in points] + [1.0]
+            for name, weight in SOURCE_WEIGHTS.items():
+                if measured := ratios[name][mid]:
+                    nearest = min(
+                        measured,
+                        key=lambda e: (
+                            effort_distance(e, effort),
+                            EFFORT_ORDER.index(e),
+                        ),
+                    )
+                    fade = EFFORT_FADE ** effort_distance(nearest, effort)
+                    points.setdefault(effort, []).append(
+                        (weight * fade, measured[nearest] / scale[name])
+                    )
+        blended = {
+            effort: geometric_mean([*p, (AA_WEIGHT, 1.0)])
+            for effort, p in points.items()
+        }
+        for effort, value in keep_cost_order(blended, c["aa"]).items():
+            values = [value, 1.0, *(v for _, v in points[effort])]
             factors[mid, effort] = {
-                "value": geometric_mean([*points, (AA_WEIGHT, 1.0)]),
-                "sources": len(values),
+                "value": value,
+                "sources": 1 + sum(effort in r[mid] for r in ratios.values()),
                 "low": min(values),
                 "high": max(values),
             }
