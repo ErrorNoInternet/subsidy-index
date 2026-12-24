@@ -60,7 +60,14 @@
     <button type="button" class="tpm-icon" id="filters-toggle" aria-label="Filters" title="Filters" aria-expanded="true" aria-controls="filters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12"/><circle cx="5.5" cy="5" r="2"/><circle cx="10.5" cy="11" r="2"/></svg></button>
   </div>
   <div id="summary">
-    <div class="tpm-drawer is-open is-settled" id="filters"><div><div class="tpm-filters" role="group" aria-label="Filters">
+    <div class="tpm-drawer is-open is-settled" id="filters"><script>
+      if (window.matchMedia('(max-width: 640px)').matches) {
+        const drawer = document.querySelector('#filters');
+        drawer.classList.remove('is-open', 'is-settled');
+        drawer.inert = true;
+        document.querySelector('#filters-toggle').setAttribute('aria-expanded', 'false');
+      }
+    </script><div><div class="tpm-filters" role="group" aria-label="Filters">
       <div class="tpm-filter"><span class="tpm-filter-label">Effort</span><div class="tpm-chips tpm-segments" id="effort-chips" data-draw="effort-chips" role="group" aria-label="Reasoning effort"></div></div>
       <div class="tpm-filter-pair">
       <div class="tpm-filter"><span class="tpm-filter-label">Models</span><details class="tpm-models" id="model-filter"><summary class="tpm-chip" data-draw="model-summary">—</summary><div class="tpm-model-panel"><div class="tpm-model-head"><input type="search" id="model-search" placeholder="Search" aria-label="Search models"><button type="button" class="tpm-chip" id="model-all">Select all</button><button type="button" class="tpm-chip" id="model-clear">Clear</button></div><div class="tpm-model-list" id="model-list" data-draw="model-list"></div></div></details></div>

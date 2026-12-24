@@ -116,7 +116,6 @@
     window.clearTimeout(drawerTimer);
     if (isOpen) drawerTimer = window.setTimeout(() => drawer.classList.add('is-settled'), tpm.isMotionOk() ? 420 : 0);
   };
-  if (window.matchMedia('(max-width: 640px)').matches) setFilters(false);
   filtersToggle.addEventListener('click', () => {
     const isOpen = drawer.classList.contains('is-open');
     const isAway = isOpen && drawer.getBoundingClientRect().bottom < 90;
