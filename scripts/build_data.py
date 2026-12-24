@@ -20,7 +20,7 @@ PRIORS_API = "https://mypriors.com/api/tools/get_model"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), "data", "tasks.json")
 CACHE = os.path.join(HERE, ".priors_cache")
-INDEX_ID = "aa-intelligence-index-v5.1"
+INDEX_ID = "aa-intelligence-index-v5.1.1"
 OLD_INDEX_ID = "aa-intelligence-index-v5.0.2"
 COST_ID = "aa-cost-per-task-index"
 TERMINAL_BENCH_ID = "terminalbench-4.1"
@@ -58,10 +58,9 @@ GLM_MAX = "estimate: 14x Lite"
 KIMI_ULTRA = "estimate: 2x Code Max"
 KIMI_FLASH_MAX = "estimate: quota measured on 1 account"
 KIMI_PLUS = "estimate: a seventh of Code Max"
-MYPRIORS = "mypriors, read 22 Dec"
-MYPRIORS_GLM = "mypriors, read 22 Dec"
-MODELDIAL = "ModelDial, read 22 Dec"
-MODELDIAL_56 = "ModelDial, read 23 Dec"
+MYPRIORS = "mypriors, read 23 Dec"
+MYPRIORS_GLM = "mypriors, read 23 Dec"
+MODELDIAL = "ModelDial, read 23 Dec"
 
 WOKEY_ALLOWANCES = {
     ("claude-haiku-5.5", "Claude Pro"): (925.0, WOKEY_LATEST, False),
@@ -177,11 +176,13 @@ MODELDIAL_ALLOWANCES = {
     ("gpt-6.3-astra", "ChatGPT Pro 100"): (2374.67, MODELDIAL, True),
     ("claude-fable-5.2", "Claude Max 5x"): (1564.77, MODELDIAL, False),
     ("claude-opus-5.5", "Claude Max 5x"): (5725.0, MODELDIAL, False),
-    ("claude-opus-5.6", "Claude Max 5x"): (4256.73, MODELDIAL_56, False),
+    ("claude-opus-5.6", "Claude Max 5x"): (4191.21, MODELDIAL, False),
     ("claude-sonnet-5.5", "Claude Max 5x"): (5919.0, MODELDIAL, False),
+    ("claude-sonnet-5.6", "Claude Max 5x"): (3151.96, MODELDIAL, False),
     ("claude-opus-5.5", "Claude Pro"): (1178.0, MODELDIAL, False),
-    ("claude-opus-5.6", "Claude Pro"): (851.35, MODELDIAL_56, True),
+    ("claude-opus-5.6", "Claude Pro"): (838.24, MODELDIAL, True),
     ("claude-sonnet-5.5", "Claude Pro"): (1241.0, MODELDIAL, False),
+    ("claude-sonnet-5.6", "Claude Pro"): (630.39, MODELDIAL, True),
     ("glm-5.3", "GLM Coding Lite"): (150.05, MODELDIAL, False),
     ("glm-5.3-flash", "GLM Coding Lite"): (51.12, MODELDIAL, False),
     ("glm-5.4", "GLM Coding Lite"): (228.1, MODELDIAL, False),
@@ -204,8 +205,9 @@ MODELDIAL_ALLOWANCES = {
     ("gpt-6.1-sol", "ChatGPT Pro 200"): (4168.0, MODELDIAL, False),
     ("gpt-6.1-terra", "ChatGPT Pro 200"): (4168.0, MODELDIAL, False),
     ("claude-opus-5.5", "Claude Ultra"): (11726.0, MODELDIAL, False),
-    ("claude-opus-5.6", "Claude Ultra"): (8513.46, MODELDIAL_56, True),
+    ("claude-opus-5.6", "Claude Ultra"): (8382.41, MODELDIAL, True),
     ("claude-sonnet-5.5", "Claude Ultra"): (12529.0, MODELDIAL, False),
+    ("claude-sonnet-5.6", "Claude Ultra"): (6303.92, MODELDIAL, True),
     ("claude-fable-5.2", "Claude Ultra"): (3054.57, MODELDIAL, False),
     ("gemini-4-neon", "Google AI Ultra 20x"): (9490.0, MODELDIAL, False),
     ("gemini-4-hydrogen", "Google AI Ultra 20x"): (9490.0, MODELDIAL, False),
@@ -501,39 +503,40 @@ MAX_WEEK_SHARE = {
 
 ARENA_LEADERBOARD = {
     ("claude-fable-5.2", "max"): (1453, 11.02),
-    ("claude-haiku-5.5", "high"): (1116, 0.12),
-    ("claude-opus-5.5", "high"): (1293, 2.37),
-    ("claude-opus-5.5", "max"): (1393, 7.67),
-    ("claude-opus-5.6", "high"): (1365, None),
+    ("claude-haiku-5.5", "high"): (1114, 0.12),
+    ("claude-opus-5.5", "high"): (1291, 2.36),
+    ("claude-opus-5.5", "max"): (1391, 7.49),
+    ("claude-opus-5.6", "high"): (1369, 2.66),
     ("claude-sonnet-5.5", "high"): (1235, 0.95),
-    ("claude-sonnet-5.5", "max"): (1298, 4.4),
-    ("deepseek-v4.1-flash-1214", "max"): (1159, 0.16),
+    ("claude-sonnet-5.5", "max"): (1294, 4.34),
+    ("claude-sonnet-5.6", "max"): (1345, 2.86),
+    ("deepseek-v4.1-flash-1214", "max"): (1158, 0.16),
     ("gemini-4-helium", "xhigh"): (1287, 1.13),
-    ("gemini-4-hydrogen", "xhigh"): (1270, 1.51),
-    ("gemini-4-neon", "xhigh"): (1342, 2.56),
-    ("glm-5.3", "max"): (1103, 1.2),
-    ("glm-5.3-flash", "max"): (1070, 0.18),
-    ("glm-5.4", "max"): (1140, 1.0),
-    ("gpt-6-luna", "low"): (1018, 0.01),
-    ("gpt-6-luna", "max"): (1097, 0.1),
-    ("gpt-6-luna", "medium"): (1054, 0.03),
-    ("gpt-6-sol", "max"): (1182, 2.04),
-    ("gpt-6.1-sol", "max"): (1240, 1.19),
-    ("gpt-6.1-sol", "medium"): (1209, 0.43),
-    ("gpt-6.1-terra", "max"): (1241, 0.97),
-    ("gpt-6.1-terra", "medium"): (1171, 0.18),
-    ("gpt-6.2-astra", "max"): (1253, 3.6),
-    ("gpt-6.2-sol", "max"): (1225, 1.06),
-    ("gpt-6.3-astra", "max"): (1400, 3.98),
-    ("gpt-6.3-astra", "medium"): (1317, 0.78),
-    ("hy-4", "high"): (1151, 0.57),
-    ("hy-4-flash", "high"): (1063, 0.03),
-    ("kimi-k3.1", "max"): (1162, 1.49),
-    ("kimi-k3.2-flash", "max"): (1250, 0.33),
-    ("minimax-m3.1", "max"): (1050, 0.28),
-    ("minimax-m4", "max"): (1219, 0.66),
-    ("qwen-3.8-max", "xhigh"): (1105, 1.6),
-    ("qwen-4-max", "xhigh"): (1171, 1.91),
+    ("gemini-4-hydrogen", "xhigh"): (1269, 1.51),
+    ("gemini-4-neon", "xhigh"): (1340, 2.55),
+    ("glm-5.3", "max"): (1105, 1.18),
+    ("glm-5.3-flash", "max"): (1072, 0.18),
+    ("glm-5.4", "max"): (1136, 1.01),
+    ("gpt-6-luna", "low"): (1017, 0.01),
+    ("gpt-6-luna", "max"): (1096, 0.1),
+    ("gpt-6-luna", "medium"): (1053, 0.03),
+    ("gpt-6-sol", "max"): (1179, 2.02),
+    ("gpt-6.1-sol", "max"): (1238, 1.2),
+    ("gpt-6.1-sol", "medium"): (1207, 0.43),
+    ("gpt-6.1-terra", "max"): (1239, 0.97),
+    ("gpt-6.1-terra", "medium"): (1170, 0.18),
+    ("gpt-6.2-astra", "max"): (1251, 3.6),
+    ("gpt-6.2-sol", "max"): (1226, 1.06),
+    ("gpt-6.3-astra", "max"): (1399, 3.95),
+    ("gpt-6.3-astra", "medium"): (1314, 0.79),
+    ("hy-4", "high"): (1150, 0.57),
+    ("hy-4-flash", "high"): (1061, 0.03),
+    ("kimi-k3.1", "max"): (1160, 1.43),
+    ("kimi-k3.2-flash", "max"): (1225, 0.33),
+    ("minimax-m3.1", "max"): (1049, 0.27),
+    ("minimax-m4", "max"): (1218, 0.66),
+    ("qwen-3.8-max", "xhigh"): (1104, 1.59),
+    ("qwen-4-max", "xhigh"): (1170, 1.91),
 }
 
 AA_WEIGHT = 1.0
