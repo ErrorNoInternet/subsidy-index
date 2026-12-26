@@ -553,7 +553,7 @@
       .join((enter) => enter.append('path').attr('class', 'tpm-fade').attr('d', area))).attr('d', area);
 
     const series = tpm.view.lines
-      ? [...d3.group(rows, (row) => `${row.plan} ${row.model}`).values()].filter((group) => group.length > 1).map((group) => [...group].sort((a, b) => tpm.rank(a.effort) - tpm.rank(b.effort)))
+      ? [...d3.group(rows.filter((row) => row.effort !== 'none'), (row) => `${row.plan} ${row.model}`).values()].filter((group) => group.length > 1).map((group) => [...group].sort((a, b) => tpm.rank(a.effort) - tpm.rank(b.effort)))
       : [];
     move(layers.lines.selectAll('path').data(series, identify).join(drawn)
       .style('stroke', ([first]) => tpm.color(first.plan))).attr('d', path);
