@@ -61,22 +61,26 @@
     const box = el.getBoundingClientRect();
     const { offsetWidth: width, offsetHeight: height } = tip;
     const clamp = (value, low, high) => Math.max(low, Math.min(value, high));
+    const origin = box.top - el.scrollTop;
+    const [ceiling, ground] = getComputedStyle(el).overflowY === 'visible' ? [72, window.innerHeight - 8] : [box.top + 4, box.bottom - 4];
+    const highest = ceiling - origin;
+    const lowest = ground - origin - height;
     const isShown = tip.classList.contains('is-shown');
     let left;
     let top;
     if (box.width < 560) {
       left = clamp(at.x - width / 2, 0, box.width - width);
       const above = at.y - height - 32;
-      top = above + box.top > 68 ? above : clamp(at.y + 32, 68 - box.top, window.innerHeight - 8 - box.top - height);
+      top = above > highest ? above : clamp(at.y + 32, highest, lowest);
     } else {
       const middle = at.y - height / 2;
       const sides = [at.x + 20, at.x - 20 - width].flatMap((x) => [middle, at.y - height + 12, at.y - 12, at.y - height - 20, at.y + 20].map((y) => [x, y]));
       const spots = [...sides, [at.x - width / 2, at.y - height - 24], [at.x - width / 2, at.y + 24]]
-        .map(([x, y], i) => ({ i, left: clamp(x, 0, box.width - width), top: clamp(y, 72 - box.top, window.innerHeight - 8 - box.top - height) }))
+        .map(([x, y], i) => ({ i, left: clamp(x, 0, box.width - width), top: clamp(y, highest, lowest) }))
         .filter((spot) => at.x < spot.left - 8 || at.x > spot.left + width + 8 || at.y < spot.top - 8 || at.y > spot.top + height + 8);
       const last = isShown ? Number(tip.dataset.spot) : null;
       const cards = [...document.querySelectorAll('.tpm-window')].map((node) => node.getBoundingClientRect())
-        .map((card) => ({ left: card.left - box.left, top: card.top - box.top, width: card.width, height: card.height }));
+        .map((card) => ({ left: card.left - box.left, top: card.top - origin, width: card.width, height: card.height }));
       const cost = (spot) => tpm.crowding(points, { ...spot, width, height }, [at.x, at.y]) + d3.sum(cards, (card) => tpm.overlap(card, { ...spot, width, height })) / 1000 + Math.abs(spot.top - middle) / 400 - (spot.i === last ? 0.6 : 0);
       const spot = d3.least(spots, cost) ?? { i: 0, left: sides[0][0], top: middle };
       ({ left, top } = spot);
