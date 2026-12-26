@@ -549,6 +549,7 @@ ARENA_LEADERBOARD = {
 AA_WEIGHT = 1.0
 SOURCE_WEIGHTS = {"terminal_bench": 0.5, "frontiercode": 1.0, "arena": 2.0}
 EFFORT_FADE = 0.5
+MIN_BRIDGE_MODELS = 3
 EFFORT_ORDER = [
     "none",
     "minimal",
@@ -634,9 +635,17 @@ def bridge_factors(
     all_index = [ratio for ratios in index_ratios.values() for ratio in ratios]
     all_cost = [ratio for ratios in cost_ratios.values() for ratio in ratios]
     return (
-        {effort: statistics.median(ratios) for effort, ratios in index_ratios.items()},
+        {
+            effort: statistics.median(ratios)
+            for effort, ratios in index_ratios.items()
+            if len(ratios) >= MIN_BRIDGE_MODELS
+        },
         statistics.median(all_index),
-        {effort: statistics.median(ratios) for effort, ratios in cost_ratios.items()},
+        {
+            effort: statistics.median(ratios)
+            for effort, ratios in cost_ratios.items()
+            if len(ratios) >= MIN_BRIDGE_MODELS
+        },
         statistics.median(all_cost),
     )
 
@@ -648,20 +657,32 @@ def aa_v51_values(
     cost_bridge: dict[str, float],
     cost_default: float,
 ) -> dict[str, dict]:
+    measured = aa_values(d, INDEX_ID)
+    old = aa_values(d, OLD_INDEX_ID)
+    shared = measured.keys() & old.keys()
+
+    def bridge(position: int, typical: float) -> float:
+        if not shared:
+            return typical
+        own = geometric_mean(
+            [(1.0, measured[e][position] / old[e][position]) for e in sorted(shared)]
+        )
+        return geometric_mean([(1.0, typical), (1.0, own)])
+
     values = {
         effort: {
             "index": idx,
             "cost": cost,
             "estimated": cost == AA_COST_ESTIMATES.get((d["model"]["id"], effort)),
         }
-        for effort, (idx, cost) in aa_values(d, INDEX_ID).items()
+        for effort, (idx, cost) in measured.items()
     }
-    for effort, (idx, cost) in aa_values(d, OLD_INDEX_ID).items():
+    for effort, (idx, cost) in old.items():
         if effort in values:
             continue
         values[effort] = {
-            "index": idx * index_bridge.get(effort, index_default),
-            "cost": cost * cost_bridge.get(effort, cost_default),
+            "index": idx * bridge(0, index_bridge.get(effort, index_default)),
+            "cost": cost * bridge(1, cost_bridge.get(effort, cost_default)),
             "estimated": True,
         }
     return values
