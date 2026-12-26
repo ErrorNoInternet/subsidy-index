@@ -414,6 +414,7 @@ MODELS = [
     ("claude-haiku-5.5", "OpenDesign Go", 10.0, 15.0, PUBLISHED),
     ("gpt-6-luna", "OpenDesign Go", 10.0, 15.0, PUBLISHED),
     ("kimi-k3.2-flash", "OpenDesign Go", 10.0, 100.0, PUBLISHED),
+    ("kimi-k3.2-flash-eco", "OpenDesign Go", 10.0, 140.0, PUBLISHED),
     ("hy-4", "OpenDesign Go", 10.0, 60.0, PUBLISHED),
     ("hy-4-flash", "OpenDesign Go", 10.0, 60.0, PUBLISHED),
     ("deepseek-v4.1-flash-1214", "OpenDesign Go Plus", 20.0, 190.0, PUBLISHED),
@@ -425,6 +426,7 @@ MODELS = [
     ("claude-haiku-5.5", "OpenDesign Go Plus", 20.0, 20.0, PUBLISHED),
     ("gpt-6-luna", "OpenDesign Go Plus", 20.0, 20.0, PUBLISHED),
     ("kimi-k3.2-flash", "OpenDesign Go Plus", 20.0, 130.0, PUBLISHED),
+    ("kimi-k3.2-flash-eco", "OpenDesign Go Plus", 20.0, 190.0, PUBLISHED),
     ("hy-4", "OpenDesign Go Plus", 20.0, 80.0, PUBLISHED),
     ("hy-4-flash", "OpenDesign Go Plus", 20.0, 80.0, PUBLISHED),
     ("deepseek-v4.1-flash-1214", "OpenDesign Go Pro", 100.0, 425.0, PUBLISHED),
@@ -559,9 +561,13 @@ PROXY_BENCHMARKS = {
 
 EFFORT_ALIASES = {"hy-4": {"default": "high"}}
 
-BENCHMARK_IDS = {"deepseek-v4.1-flash-eco": "deepseek-v4.1-flash-1214"}
+BENCHMARK_IDS = {
+    "deepseek-v4.1-flash-eco": "deepseek-v4.1-flash-1214",
+    "kimi-k3.2-flash-eco": "kimi-k3.2-flash",
+}
 MODEL_NAMES = {
     "deepseek-v4.1-flash-eco": "DeepSeek V4.1 Flash Eco",
+    "kimi-k3.2-flash-eco": "Kimi K3.2 Flash Eco",
 }
 AA_COST_ESTIMATES = {}
 
