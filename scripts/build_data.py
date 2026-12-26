@@ -48,6 +48,7 @@ HELIUM = "estimate: same as Neon and Hydrogen"
 GLM_PRO = "estimate: 6x Lite"
 KIMI_MAX = "estimate: measured by wokey on 1 account"
 PUBLISHED = "published limit per model"
+OPENKODO_ECO = "published limit, at DeepSeek's API price"
 FABLE = "estimate: half of the plan, at most"
 COMMAND_CODE_BOOST = "estimate: boosted credits"
 WOKEY_PRO_200 = "measured by wokey, 36 accounts, week to 21 Dec"
@@ -56,11 +57,11 @@ CLAUDE_56 = "estimate: same as Claude 5.5"
 GOOGLE_ULTRA_20 = "measured by wokey, 33 accounts, 1 to 5 Dec"
 GLM_MAX = "estimate: 14x Lite"
 KIMI_ULTRA = "estimate: 2x Code Max"
-KIMI_FLASH_MAX = "estimate: quota measured on 1 account"
+KIMI_FLASH = "estimate: ModelDial, scaled from Kimi Pro"
 KIMI_PLUS = "estimate: a seventh of Code Max"
-MYPRIORS = "mypriors, read 23 Dec"
-MYPRIORS_GLM = "mypriors, read 23 Dec"
-MODELDIAL = "ModelDial, read 23 Dec"
+MYPRIORS = "mypriors, read 26 Dec"
+MYPRIORS_GLM = "mypriors, read 26 Dec"
+MODELDIAL = "ModelDial, read 26 Dec"
 
 WOKEY_ALLOWANCES = {
     ("claude-haiku-5.5", "Claude Pro"): (925.0, WOKEY_LATEST, False),
@@ -196,7 +197,9 @@ MODELDIAL_ALLOWANCES = {
     ("gemini-4-hydrogen", "Google AI Ultra 5x"): (2372.5, MODELDIAL, False),
     ("gemini-4-neon", "Google AI Ultra 5x"): (2372.5, MODELDIAL, False),
     ("kimi-k3.1", "Kimi Code Max"): (521.49, MODELDIAL, False),
+    ("kimi-k3.2-flash", "Kimi Code Max"): (275.86, MODELDIAL, True),
     ("kimi-k3.1", "Kimi Plus"): (74.5, MODELDIAL, False),
+    ("kimi-k3.2-flash", "Kimi Plus"): (39.41, MODELDIAL, True),
     ("minimax-m3.1", "MiniMax Token Plus"): (153.37, MODELDIAL, False),
     ("gpt-6.3-astra", "ChatGPT Pro 200"): (4749.33, MODELDIAL, False),
     ("gpt-6.2-sol", "ChatGPT Pro 200"): (4635.2, MODELDIAL, False),
@@ -216,6 +219,7 @@ MODELDIAL_ALLOWANCES = {
     ("glm-5.3", "GLM Coding Max"): (2100.7, MODELDIAL, False),
     ("glm-5.3-flash", "GLM Coding Max"): (715.71, MODELDIAL, False),
     ("kimi-k3.1", "Kimi Ultra"): (1042.98, MODELDIAL, False),
+    ("kimi-k3.2-flash", "Kimi Ultra"): (551.71, MODELDIAL, True),
 }
 
 ALLOWANCE_SOURCES = {
@@ -314,7 +318,7 @@ MODELS = [
     ("glm-5.3", "GLM Coding Pro", 74.7, 894.0, GLM_PRO),
     ("glm-5.3-flash", "GLM Coding Pro", 74.7, 306.0, GLM_PRO),
     ("kimi-k3.1", "Kimi Code Max", 97.1, 525.0, KIMI_MAX),
-    ("kimi-k3.2-flash", "Kimi Code Max", 97.1, 146.0, KIMI_FLASH_MAX),
+    ("kimi-k3.2-flash", "Kimi Code Max", 97.1, 275.86, KIMI_FLASH),
     (
         "gemini-4-neon",
         "Google AI Pro",
@@ -344,7 +348,6 @@ MODELS = [
     ("minimax-m3.1", "OpenCode Go", 10.0, 20.0, PUBLISHED),
     ("deepseek-v4-pro-0813", "OpenCode Go", 10.0, 15.0, PUBLISHED),
     ("hy-4", "OpenCode Go", 10.0, 60.0, PUBLISHED),
-    ("hy-4-flash", "OpenCode Go", 10.0, 100.0, PUBLISHED),
     ("claude-haiku-5.5", "OpenCode Go", 10.0, 15.0, PUBLISHED),
     ("gpt-6-luna", "OpenCode Go", 10.0, 15.0, PUBLISHED),
     ("qwen-4-max", "OpenCode Go", 10.0, 15.0, PUBLISHED),
@@ -367,7 +370,7 @@ MODELS = [
         75.0,
         KIMI_PLUS,
     ),
-    ("kimi-k3.2-flash", "Kimi Plus", 19.0, 20.9, KIMI_PLUS),
+    ("kimi-k3.2-flash", "Kimi Plus", 19.0, 39.41, KIMI_FLASH),
     ("minimax-m4", "MiniMax Token Plus", 22.0, 125.0, "estimate: same as MiniMax M3"),
     (
         "minimax-m3.1",
@@ -390,6 +393,7 @@ MODELS = [
     ("hy-4", "OpenKodo Lite", 4.99, 5.0, PUBLISHED),
     ("hy-4-flash", "OpenKodo Lite", 4.99, 5.0, PUBLISHED),
     ("deepseek-v4.1-flash-1214", "OpenKodo Go", 9.9, 120.0, PUBLISHED),
+    ("deepseek-v4.1-flash-eco", "OpenKodo Go", 9.9, 50.0, OPENKODO_ECO),
     ("glm-5.3-flash", "OpenKodo Go", 9.9, 90.0, PUBLISHED),
     ("glm-5.3", "OpenKodo Go", 9.9, 75.0, PUBLISHED),
     ("minimax-m4", "OpenKodo Go", 9.9, 40.0, PUBLISHED),
@@ -398,6 +402,7 @@ MODELS = [
     ("hy-4", "OpenKodo Go", 9.9, 10.0, PUBLISHED),
     ("hy-4-flash", "OpenKodo Go", 9.9, 10.0, PUBLISHED),
     ("deepseek-v4.1-flash-1214", "OpenKodo Pro", 19.9, 250.0, PUBLISHED),
+    ("deepseek-v4.1-flash-eco", "OpenKodo Pro", 19.9, 100.0, OPENKODO_ECO),
     ("glm-5.3-flash", "OpenKodo Pro", 19.9, 180.0, PUBLISHED),
     ("glm-5.3", "OpenKodo Pro", 19.9, 150.0, PUBLISHED),
     ("minimax-m4", "OpenKodo Pro", 19.9, 80.0, PUBLISHED),
@@ -473,7 +478,7 @@ MODELS = [
     ("glm-5.3", "GLM Coding Max", 149.7, 2086.0, GLM_MAX),
     ("glm-5.3-flash", "GLM Coding Max", 149.7, 714.0, GLM_MAX),
     ("kimi-k3.1", "Kimi Ultra", 194.3, 1050.0, KIMI_ULTRA),
-    ("kimi-k3.2-flash", "Kimi Ultra", 194.3, 292.0, KIMI_ULTRA),
+    ("kimi-k3.2-flash", "Kimi Ultra", 194.3, 551.71, KIMI_FLASH),
 ]
 
 WEEKS_PER_MONTH = 52 / 12
